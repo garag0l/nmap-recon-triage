@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Synthetic lab scan for demonstrating nmap_triage.py. No real host was scanned. -->
+<nmaprun scanner="nmap" args="nmap -sV -sC -p- -oX sample_scan.xml 10.129.42.17" start="1733400000" version="7.94" xmloutputversion="1.05">
+  <host starttime="1733400000" endtime="1733400600">
+    <status state="up" reason="echo-reply" reason_ttl="127"/>
+    <address addr="10.129.42.17" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="legacy.lab.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="ftp" product="Microsoft ftpd" method="probed" conf="10"/>
+        <script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)&#10;drwxrwxrwx   1 owner    group               0 Nov 02 14:31 uploads"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="http" product="Microsoft IIS httpd" version="7.5" method="probed" conf="10"/>
+        <script id="http-title" output="IIS7"/>
+        <script id="http-methods" output="  Supported Methods: GET HEAD POST OPTIONS TRACE PUT DELETE"/>
+      </port>
+      <port protocol="tcp" portid="135">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="msrpc" product="Microsoft Windows RPC" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="139">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="netbios-ssn" product="Microsoft Windows netbios-ssn" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="microsoft-ds" product="Microsoft Windows Server 2008 R2 - 2012 microsoft-ds" method="probed" conf="10"/>
+        <script id="smb2-security-mode" output="&#10;  3.1.1: &#10;    Message signing enabled but not required"/>
+        <script id="smb-os-discovery" output="&#10;  OS: Windows Server 2008 R2 Standard 7601 Service Pack 1&#10;  NetBIOS computer name: LEGACY\x00&#10;  Domain name: lab.local&#10;  FQDN: legacy.lab.local"/>
+      </port>
+      <port protocol="tcp" portid="1433">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="ms-sql-s" product="Microsoft SQL Server 2008 R2" version="10.50.1600.00" method="probed" conf="10"/>
+      </port>
+      <port protocol="tcp" portid="3389">
+        <state state="open" reason="syn-ack" reason_ttl="127"/>
+        <service name="ms-wbt-server" product="Microsoft Terminal Services" method="probed" conf="8"/>
+      </port>
+      <port protocol="udp" portid="161">
+        <state state="open" reason="udp-response" reason_ttl="127"/>
+        <service name="snmp" product="SNMPv1 server" method="probed" conf="10"/>
+        <script id="snmp-sysdescr" output="  Hardware: Intel64 Family 6 - Software: Windows Server 2008 R2 Standard 7601 Service Pack 1&#10;    System uptime: 3h41m02s"/>
+      </port>
+    </ports>
+    <hostscript>
+      <script id="smb-vuln-ms17-010" output="&#10;  Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010)&#10;    State: VULNERABLE&#10;    IDs:  CVE-2017-0143&#10;    Risk factor: HIGH&#10;      A critical remote code execution vulnerability exists in Microsoft SMBv1 servers (ms17-010)."/>
+    </hostscript>
+    <os>
+      <osmatch name="Microsoft Windows Server 2008 R2 SP1" accuracy="98"/>
+    </os>
+  </host>
+  <runstats>
+    <finished time="1733400600" elapsed="600.00" exit="success"/>
+    <hosts up="1" down="0" total="1"/>
+  </runstats>
+</nmaprun>
