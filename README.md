@@ -1,11 +1,19 @@
 # Nmap Recon Triage
 
-**Hand Claude your Nmap XML and get back the plan a pentester would write on a whiteboard: what the scan already proves, which service to attack first, and the exact next commands.**
+Turn an Nmap XML scan into a recon plan: what the scan already proves, which service to try first, and the exact next commands.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://claude.com/claude-code)
-[![Works with Claude.app](https://img.shields.io/badge/works%20with-Claude.app-d97757)](https://claude.ai)
-[![GitHub stars](https://img.shields.io/github/stars/garag0l/nmap-recon-triage?style=flat)](https://github.com/garag0l/nmap-recon-triage/stargazers)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-dark.svg">
+  <img src="docs/readme-light.svg" width="760" alt="Four findings from one Nmap scan: MS17-010, anonymous FTP, SNMP with community public, and SMB signing not required">
+</picture>
+
+```bash
+npx skills add garag0l/nmap-recon-triage
+```
+
+That adds it to Claude Code and other coding agents as a skill. [Other ways to install](#install)
 
 A Claude skill that turns a finished Nmap scan into a ranked recon plan. It reads one or more `-oX` XML files, pulls out the weaknesses the scan already shows, and ranks every open service best-first with the next enumeration commands already filled in for that host and port. The parser is bundled, standard-library-only Python, and it sends nothing on the wire.
 
@@ -15,9 +23,23 @@ You ran the scan. Now there are 40 open ports across a dozen hosts and pages of 
 
 ## Example
 
-Run the bundled parser on the committed [`examples/sample_scan.xml`](examples/sample_scan.xml) (a synthetic Windows Server 2008 R2 lab host) and this is the real output:
+Run the bundled parser on the committed [`examples/sample_scan.xml`](examples/sample_scan.xml) (a synthetic Windows Server 2008 R2 lab host) and this is how the output starts:
 
-![demo](docs/demo.svg)
+```text
+$ python3 scripts/nmap_triage.py examples/sample_scan.xml
+# Recon plan: 1 host(s) with open ports, 7 finding(s) from the scan itself
+## 10.129.42.17 (legacy.lab.local) - Microsoft Windows Server 2008 R2 SP1
+### Findings
+- [HIGH] SNMP readable with community 'public' (or the one given to nmap) (161/udp): Hardware: Intel64 Family 6 - Software: Windows Server 2008 R2 Standard 7601 Service Pack 1
+- [HIGH] Anonymous FTP login allowed (21/tcp): Anonymous FTP login allowed (FTP code 230)
+- [HIGH] Anonymous FTP has a writable directory (21/tcp): drwxrwxrwx   1 owner    group               0 Nov 02 14:31 uploads
+- [HIGH] NSE reports VULNERABLE: smb-vuln-ms17-010 (host): Remote Code Execution vulnerability in Microsoft SMBv1 servers (ms17-010) (CVE-2017-0143)
+- [MEDIUM] SMB signing not required (relay target) (445/tcp): Message signing enabled but not required
+- [MEDIUM] HTTP PUT or DELETE allowed (80/tcp): Supported Methods: GET HEAD POST OPTIONS TRACE PUT DELETE
+- [INFO] Domain name disclosed (445/tcp): Domain name: lab.local
+### Attack surface (best first)
+...
+```
 
 Anonymous FTP with a writable directory, SNMP readable with the default community, and an `ms17-010` VULNERABLE verdict all land at the top as HIGH findings. SMB jumps to the front of the attack surface because the host-level `ms17-010` result promotes it, and every command already has the host and port in it. The `searchsploit` lines only appear where Nmap identified a product and version.
 
@@ -102,6 +124,14 @@ This is for networks and lab machines you are authorized to test, such as OSCP, 
 ## Contributing
 
 Issues and pull requests are welcome: new services to rank, more findings from NSE output, and real scans that expose a gap. Keep the parser standard-library-only and offline.
+
+## More from Murat Bekgi
+
+- [api-security-test-planner](https://github.com/garag0l/api-security-test-planner): OpenAPI spec to test plan
+- [iam-privesc-finder](https://github.com/garag0l/iam-privesc-finder): AWS IAM privilege escalation
+- [pentest-finding-writer](https://github.com/garag0l/pentest-finding-writer): pentest notes to a finished finding
+
+I'm a penetration tester and write about security at [muratbekgi.com](https://muratbekgi.com).
 
 ## License
 
